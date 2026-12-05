@@ -74,5 +74,13 @@ when (new.source = 'website')
 execute function private.create_lead_follow_up();
 
 -- Enable realtime change events for the manager workspace.
-alter publication supabase_realtime add table public.leads;
-alter publication supabase_realtime add table public.properties;
+do $
+begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'leads') then
+    alter publication supabase_realtime add table public.leads;
+  end if;
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'properties') then
+    alter publication supabase_realtime add table public.properties;
+  end if;
+end;
+$;
