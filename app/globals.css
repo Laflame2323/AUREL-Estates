@@ -72,3 +72,16 @@
 @media(max-width:650px){.gt-topbar{height:55px;font-size:7px}.gt-topbar>div{font-size:0}.gt-topbar a{font-size:9px}.gt-welcome{align-items:flex-start;flex-direction:column;padding:30px 0 20px}.gt-columns{grid-template-columns:1fr}.gt-form{grid-template-columns:repeat(2,minmax(0,1fr))}.gt-form .wide{grid-column:1/-1}.gt-ad-counts{grid-template-columns:repeat(2,1fr)}.gt-ad-card{grid-template-columns:1fr}.gt-ad-photo{min-height:150px}.gt-footer{display:block;line-height:2}.gt-footer span{display:block}.gt-property-row{flex-wrap:wrap}.gt-property-detail{min-width:55%}.gt-search{max-width:100%;width:100%}.gt-panel{padding:16px}.gt-metrics article{padding:15px}.gt-metrics article b{font-size:30px}}
 
 .gt-copy-editor{display:grid;gap:10px;margin-top:15px;padding:15px;background:#f7f6f0;border:1px solid #e6e4da}.gt-copy-editor label{display:block;font-size:9px;color:#697267}.gt-copy-editor input,.gt-copy-editor textarea{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #deded5;background:white;font:11px 'DM Sans';color:#263329}.gt-copy-editor button:not(.gt-primary){border:1px solid #deded5;background:white;padding:10px 14px;font:10px 'DM Sans';color:#687166;cursor:pointer}
+
+
+/* Public enquiry form */
+.contact-card h3{font:400 25px 'Playfair Display';margin:-8px 0 0;color:#f4f3ee}
+.public-enquiry-form{display:grid;gap:14px}
+.public-enquiry-form label{display:grid;gap:7px;color:#e8e8df;font-size:10px;letter-spacing:.04em}
+.public-enquiry-form label span{color:#aeb4aa;font-weight:400}
+.public-enquiry-form input,.public-enquiry-form textarea{width:100%;border:1px solid #566057;background:rgba(255,255,255,.04);padding:12px;color:#fff;font:12px 'DM Sans';outline:none;border-radius:0}
+.public-enquiry-form input:focus,.public-enquiry-form textarea:focus{border-color:var(--gold)}
+.public-enquiry-form textarea{resize:vertical}
+.public-enquiry-form button:disabled{opacity:.6;cursor:wait}
+.enquiry-status{font-size:11px!important;color:#e8d6a9!important;line-height:1.6;margin:0!important}
+@media(max-width:640px){.contact-card{padding:22px}.public-enquiry-form{gap:12px}}
