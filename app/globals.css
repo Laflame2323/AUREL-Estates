@@ -262,3 +262,6 @@ button,.button,.manager-nav-button,.gt-nav,.gt-ad-actions button,.gt-shortcuts b
  .gt-metrics article{padding:11px 9px}
  .gt-metrics article b{font-size:25px}
 }
+
+
+.gt-photo-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.gt-photo-strip img{width:112px;height:84px;object-fit:cover;border-radius:10px;border:1px solid rgba(160,145,115,.3)}.gt-form label small{display:block;margin-top:7px;color:#777;font-size:12px;line-height:1.5}.gt-form input[type=file]{padding:12px;background:#faf9f6;border:1px dashed #b8ad99;border-radius:8px;width:100%}
