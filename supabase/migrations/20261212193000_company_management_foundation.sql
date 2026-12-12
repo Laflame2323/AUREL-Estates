@@ -173,7 +173,7 @@ create policy "Super admins manage user profiles" on public.user_profiles for al
 
 create policy "Users view property assignments in scope" on public.property_assignments for select to authenticated using (
  public.is_super_admin() or employee_id=auth.uid() or
- (public.current_company_role()='manager' and exists(select 1 from public.properties p where p.id=property_id))
+ (public.current_company_role()='manager' and exists(select 1 from public.user_profiles ep where ep.user_id=employee_id and ep.division_id=public.current_company_division() and ep.active=true))
 );
 create policy "Admins manage property assignments" on public.property_assignments for all to authenticated using (public.is_company_admin()) with check (public.is_company_admin());
 
@@ -184,10 +184,10 @@ create policy "Tenant access by assignment or division manager" on public.tenant
 create policy "Admins create tenants" on public.tenants for insert to authenticated with check (
  public.is_super_admin() or (public.current_company_role()='manager' and division_id=public.current_company_division())
 );
-create policy "Assigned employees update tenant notes only through app" on public.tenants for update to authenticated using (
- public.is_super_admin() or (public.current_company_role()='manager' and division_id=public.current_company_division()) or assigned_to=auth.uid()
+create policy "Managers update tenants in their division" on public.tenants for update to authenticated using (
+ public.is_super_admin() or (public.current_company_role()='manager' and division_id=public.current_company_division())
 ) with check (
- public.is_super_admin() or (public.current_company_role()='manager' and division_id=public.current_company_division()) or assigned_to=auth.uid()
+ public.is_super_admin() or (public.current_company_role()='manager' and division_id=public.current_company_division())
 );
 create policy "Super admins delete tenants" on public.tenants for delete to authenticated using (public.is_super_admin());
 
