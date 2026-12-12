@@ -6,7 +6,7 @@ type Property={id:string;title:string;address:string|null;city:string|null};
 type Staff={user_id:string;full_name:string};
 export default function RealEstateWorkspace(){
  const [rows,setRows]=useState<Tenant[]>([]),[properties,setProperties]=useState<Property[]>([]),[staff,setStaff]=useState<Staff[]>([]);
- const [role,setRole]=useState(""),[busy,setBusy]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[search,setSearch]=useState("");
+ const [role,setRole]=useState(""),[realEstateDivisionId,setRealEstateDivisionId]=useState(""),[busy,setBusy]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[search,setSearch]=useState("");
  const [form,setForm]=useState({full_name:"",phone:"",email:"",property_id:"",unit_label:"",assigned_to:""});
  const db=createSupabaseBrowserClient();
  async function load(){
@@ -16,6 +16,8 @@ export default function RealEstateWorkspace(){
   const {data:p,error:pe}=await db.from("user_profiles").select("role,division_id,active").eq("user_id",user.id).maybeSingle();
   if(pe||!p||!p.active){setError("Your company profile is not active. Contact central administration.");setBusy(false);return;}
   setRole(p.role);
+  const {data:division}=await db.from("company_divisions").select("id").eq("code","real_estate").maybeSingle();
+  if(division?.id)setRealEstateDivisionId(division.id);
   const [tr,pr,sr]=await Promise.all([
    db.from("tenants").select("id,full_name,phone,email,unit_label,status,assigned_to,property_id,created_at").eq("division_id",p.division_id||"00000000-0000-0000-0000-000000000000").order("created_at",{ascending:false}),
    db.from("properties").select("id,title,address,city").order("title"),
@@ -31,8 +33,8 @@ export default function RealEstateWorkspace(){
   e.preventDefault();setSaving(true);setError("");setNotice("");
   const {data:{user}}=await db.auth.getUser();
   const {data:p}=await db.from("user_profiles").select("division_id,role").eq("user_id",user?.id||"").maybeSingle();
-  if(!p||p.role!=="super_admin"){setError("Only central administration can create and assign tenant records.");setSaving(false);return;}
-  const {error:e2}=await db.from("tenants").insert({division_id:p.division_id,full_name:form.full_name.trim(),phone:form.phone.trim(),email:form.email.trim()||null,property_id:form.property_id||null,unit_label:form.unit_label.trim()||null,assigned_to:form.assigned_to||null,created_by:user?.id,status:"active"});
+  if(!p||p.role!=="super_admin"||!realEstateDivisionId){setError("Only central administration can create and assign tenant records. Confirm the Real Estate division is configured.");setSaving(false);return;}
+  const {error:e2}=await db.from("tenants").insert({division_id:p.division_id||realEstateDivisionId,full_name:form.full_name.trim(),phone:form.phone.trim(),email:form.email.trim()||null,property_id:form.property_id||null,unit_label:form.unit_label.trim()||null,assigned_to:form.assigned_to||null,created_by:user?.id,status:"active"});
   if(e2)setError(e2.message);else{setNotice("Tenant record created and assigned.");setForm({full_name:"",phone:"",email:"",property_id:"",unit_label:"",assigned_to:""});await load();}
   setSaving(false);
  }
